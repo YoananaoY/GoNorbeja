@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nortea — Wątek opinii i dyskusja</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #5c6b7c;
+      --border: #dde3ea;
+      --accent: #0f4c81;
+      --accent-hover: #0b3961;
+      --accent-soft: #eaf2f8;
+      --tag-bg: #eef2f6;
+      --success-bg: #e9f6ee;
+      --success-text: #1e6b3b;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+    }
+
+    .company-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .company-banner h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .company-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 640px;
+    }
+
+    .stats-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #2c3a4b;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--tag-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-secondary.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #b7d2ea;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-search {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-search input,
+    .sort-search select {
+      padding: 7px 10px;
+      font-size: 13px;
+      width: auto;
+    }
+
+    .post {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .post-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .post-author {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .post-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .post-body {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      white-space: pre-line;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .replies {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply {
+      background: #f8fafc;
+      border: 1px solid #e6ecf2;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+
+    .reply-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .reply-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reply-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .notice {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #b7e1c4;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">NORTEA</span>
+        <div>
+          <h1 class="brand-title">Nortea — Wątek opinii</h1>
+          <p class="brand-sub">Anonimowe komentarze i dyskusja wyłącznie o pracodawcy Nortea</p>
+        </div>
+      </div>
+      <span class="stats-pill" id="modeBadge">Tryb: baza wspólna (Supabase)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="company-banner">
+      <div>
+        <h2>Opinie i komentarze: Nortea</h2>
+        <p>
+          Miejsce do anonimowego dzielenia się doświadczeniami z pracy, rekrutacji oraz codziennych realiów w Nortea.
+          Wątki dotyczą wyłącznie tej firmy — bez rejestracji i zbędnych rozpraszaczy.
+        </p>
+      </div>
+      <div class="stats-pill" id="postCountPill">0 komentarzy</div>
+    </section>
+
+    <section class="card">
+      <h3>Dodaj anonimowy komentarz o Nortea</h3>
+      <form id="commentForm">
+        <!-- Honeypot dla botow (ukryte pole, ktore ludzie pomijaja) -->
+        <input type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
+
+        <div class="form-row">
+          <div>
+            <label for="authorInput">Podpis / pseudonim (opcjonalnie)</label>
+            <input type="text" id="authorInput" placeholder="Domyślnie: Anonim" maxlength="50" />
+          </div>
+          <div>
+            <label for="categorySelect">Obszar</label>
+            <select id="categorySelect">
+              <option value="Anonim">Anonim</option>
+              <option value="IT / Tech">IT / Tech</option>
+              <option value="Operacje">Operacje</option>
+              <option value="Rekrutacja">Rekrutacja</option>
+              <option value="Inne">Inne</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="bodyInput">Treść komentarza (min. 10 znaków, maks. 2000)</label>
+          <textarea id="bodyInput" placeholder="Napisz swoją opinię lub komentarz dotyczący Nortea..." required minlength="10" maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-footer">
+          <span class="hint">Komentarze są anonimowe. Nie podawaj danych osobowych innych osób.</span>
+          <button type="submit" class="btn" id="submitCommentBtn">Opublikuj komentarz</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="categoryFilters">
+        <button type="button" class="btn-secondary active" data-category="Wszystkie">Wszystkie</button>
+        <button type="button" class="btn-secondary" data-category="Anonim">Anonim</button>
+        <button type="button" class="btn-secondary" data-category="IT / Tech">IT / Tech</button>
+        <button type="button" class="btn-secondary" data-category="Operacje">Operacje</button>
+        <button type="button" class="btn-secondary" data-category="Rekrutacja">Rekrutacja</button>
+        <button type="button" class="btn-secondary" data-category="Inne">Inne</button>
+      </div>
+
+      <div class="sort-search">
+        <input type="text" id="searchInput" placeholder="Szukaj w komentarzach..." aria-label="Szukaj w komentarzach" />
+        <select id="sortSelect" aria-label="Sortowanie komentarzy">
+          <option value="newest">Najnowsze</option>
+          <option value="oldest">Najstarsze</option>
+          <option value="helpful">Najbardziej pomocne</option>
+        </select>
+      </div>
+    </div>
+
+    <section id="postsContainer"></section>
+
+    <p class="notice" id="footerNotice">
+      Forum opinii o firmie Nortea na GitHub Pages.
+    </p>
+  </main>
+
+  <div class="toast" id="toast">Dodano komentarz</div>
+
+  <script>
+    const SUPABASE_URL = "https://TWOJ-PROJEKT.supabase.co";
+    const SUPABASE_ANON_KEY = "TWOJ_PUBLICZNY_ANON_KEY";
+    const COOLDOWN_MS = 20000;
+    const MIN_COMMENT_CHARS = 10;
+    const MAX_COMMENT_CHARS = 2000;
+    const MIN_REPLY_CHARS = 3;
+    const MAX_REPLY_CHARS = 1000;
+    const LOCAL_STORAGE_KEY = "nortea_github_pages_v2";
+    const VOTED_HELPFUL_KEY = "nortea_voted_helpful_v1";
+
+    const IS_CONFIGURED =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("TWOJ-PROJEKT") &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes("TWOJ_PUBLICZNY_ANON_KEY");
+
+    let state = {
+      posts: [],
+      category: "Wszystkie",
+      search: "",
+      sort: "newest",
+      loading: true,
+      helpfulBusyIds: new Set()
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function formatDate(isoOrTs) {
+      return new Intl.DateTimeFormat("pl-PL", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date(isoOrTs));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getVotedHelpfulSet() {
+      try {
+        const raw = localStorage.getItem(VOTED_HELPFUL_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.map(String) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markHelpfulVoted(postId) {
+      const set = getVotedHelpfulSet();
+      set.add(String(postId));
+      localStorage.setItem(VOTED_HELPFUL_KEY, JSON.stringify([...set]));
+    }
+
+    function hasVotedHelpful(postId) {
+      return getVotedHelpfulSet().has(String(postId));
+    }
+
+    function checkCooldown(keyName) {
+      const last = Number(localStorage.getItem(keyName) || "0");
+      const diff = Date.now() - last;
+      if (diff < COOLDOWN_MS) {
+        const sec = Math.ceil((COOLDOWN_MS - diff) / 1000);
+        showToast(`Odczekaj ${sec} s przed wysłaniem kolejnego wpisu`);
+        return false;
+      }
+      localStorage.setItem(keyName, String(Date.now()));
+      return true;
+    }
+
+    function isDuplicateOrSpamText(text, minLen, maxLen) {
+      const clean = text.trim();
+      if (clean.length < minLen || clean.length > maxLen) {
+        return `Tekst musi mieć od ${minLen} do ${maxLen} znaków.`;
+      }
+      // Blokada bardzo długich powtarzających się ciągów tego samego znaku (np. "aaaaaaaaaaaa")
+      if (/(.){14,}/.test(clean)) {
+        return "Wykryto powtarzający się ciąg znaków.";
+      }
+      return null;
+    }
+
+    async function sbRequest(path, options = {}) {
+      const headers = {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      };
+      const res = await fetch(`${SUPABASE_URL}/rest/v1${path}`, {
+        ...options,
+        headers
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Supabase error ${res.status}: ${errText}`);
+      }
+      if (res.status === 204) return null;
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    function loadLocalPosts() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalPosts(posts) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    async function fetchAllPosts() {
+      state.loading = true;
+      render();
+
+      const badge = document.getElementById("modeBadge");
+      const notice = document.getElementById("footerNotice");
+
+      if (!IS_CONFIGURED) {
+        badge.textContent = "Tryb: lokalny (brak kluczy Supabase)";
+        notice.innerHTML =
+          'Uzupełnij <code>SUPABASE_URL</code> oraz <code>SUPABASE_ANON_KEY</code> w <code>index.html</code>, aby komentarze były wspólne dla wszystkich na GitHub Pages.';
+        state.posts = loadLocalPosts();
+        state.loading = false;
+        render();
+        return;
+      }
+
+      badge.textContent = "Tryb: wspólny dla wszystkich (GitHub Pages + Supabase)";
+      notice.textContent = "Anonimowe komentarze o firmie Nortea są zapisywane we wspólnej bazie danych.";
+
+      try {
+        const [comments, replies] = await Promise.all([
+          sbRequest("/comments?select=*&order=created_at.desc"),
+          sbRequest("/replies?select=*&order=created_at.asc")
+        ]);
+
+        const repliesByComment = new Map();
+        for (const r of replies || []) {
+          if (!repliesByComment.has(r.comment_id)) {
+            repliesByComment.set(r.comment_id, []);
+          }
+          repliesByComment.get(r.comment_id).push(r);
+        }
+
+        state.posts = (comments || []).map((c) => ({
+          ...c,
+          replies: repliesByComment.get(c.id) || []
+        }));
+      } catch (err) {
+        console.error(err);
+        showToast("Nie udało się pobrać komentarzy z bazy");
+        state.posts = loadLocalPosts();
+      } finally {
+        state.loading = false;
+        render();
+      }
+    }
+
+    async function createComment(author, category, body) {
+      if (!IS_CONFIGURED) {
+        const newItem = {
+          id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          author: author || "Anonim",
+          category,
+          body,
+          helpful: 0,
+          created_at: new Date().toISOString(),
+          replies: []
+        };
+        state.posts.unshift(newItem);
+        saveLocalPosts(state.posts);
+        render();
+        showToast("Dodano anonimowy komentarz");
+        return;
+      }
+
+      await sbRequest("/comments", {
+        method: "POST",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({
+          author: author || "Anonim",
+          category,
+          body
+        })
+      });
+
+      await fetchAllPosts();
+      showToast("Dodano anonimowy komentarz");
+    }
+
+    async function createReply(commentId, author, body) {
+      if (!IS_CONFIGURED) {
+        const post = state.posts.find((p) => String(p.id) === String(commentId));
+        if (post) {
+          post.replies.push({
+            id: "local-r-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            author: author || "Anonim",
+            body,
+            created_at: new Date().toISOString()
+          });
+          saveLocalPosts(state.posts);
+          render();
+          showToast("Dodano odpowiedź");
+        }
+        return;
+      }
+
+      await sbRequest("/replies", {
+        method: "POST",
+        headers: { Prefer: "return=representation" },
+        body: JSON.stringify({
+          comment_id: commentId,
+          author: author || "Anonim",
+          body
+        })
+      });
+
+      await fetchAllPosts();
+      showToast("Dodano odpowiedź");
+    }
+
+    async function incrementHelpfulOnce(post) {
+      const idStr = String(post.id);
+      if (state.helpfulBusyIds.has(idStr)) return;
+
+      if (hasVotedHelpful(idStr)) {
+        showToast("Już oznaczono ten komentarz jako pomocny");
+        return;
+      }
+
+      state.helpfulBusyIds.add(idStr);
+      const nextCount = (post.helpful || 0) + 1;
+
+      try {
+        if (!IS_CONFIGURED) {
+          post.helpful = nextCount;
+          markHelpfulVoted(idStr);
+          saveLocalPosts(state.posts);
+          render();
+          showToast("Oznaczono jako pomocne");
+          return;
+        }
+
+        await sbRequest(`/comments?id=eq.${encodeURIComponent(post.id)}`, {
+          method: "PATCH",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({ helpful: nextCount })
+        });
+
+        markHelpfulVoted(idStr);
+        post.helpful = nextCount;
+        render();
+        showToast("Oznaczono jako pomocne");
+      } catch (err) {
+        console.error(err);
+        showToast("Nie udało się zapisać głosu");
+        await fetchAllPosts();
+      } finally {
+        state.helpfulBusyIds.delete(idStr);
+      }
+    }
+
+    function getFilteredPosts() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.posts.filter((p) => {
+        const matchCat = state.category === "Wszystkie" || p.category === state.category;
+        const matchText =
+          !q ||
+          (p.body || "").toLowerCase().includes(q) ||
+          (p.author || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q) ||
+          (p.replies || []).some((r) => (r.body || "").toLowerCase().includes(q));
+        return matchCat && matchText;
+      });
+
+      if (state.sort === "newest") {
+        list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      } else if (state.sort === "oldest") {
+        list.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+      } else if (state.sort === "helpful") {
+        list.sort(
+          (a, b) => (b.helpful || 0) - (a.helpful || 0) || new Date(b.created_at) - new Date(a.created_at)
+        );
+      }
+
+      return list;
+    }
+
+    function render() {
+      const container = document.getElementById("postsContainer");
+      const countPill = document.getElementById("postCountPill");
+
+      const total = state.posts.length;
+      countPill.textContent = `${total} ${
+        total === 1 ? "komentarz" : total >= 2 && total <= 4 ? "komentarze" : "komentarzy"
+      }`;
+
+      if (state.loading) {
+        container.innerHTML = `<div class="empty-state">Ładowanie komentarzy...</div>`;
+        return;
+      }
+
+      const filtered = getFilteredPosts();
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Brak komentarzy do wyświetlenia. Dodaj pierwszy wpis o Nortea w formularzu powyżej.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((post) => {
+          const replies = post.replies || [];
+          const alreadyVoted = hasVotedHelpful(post.id);
+          const repliesHtml = replies
+            .map(
+              (r) => `
+              <div class="reply">
+                <div class="reply-meta">
+                  <strong>${escapeHtml(r.author || "Anonim")}</strong>
+                  <span>${formatDate(r.created_at)}</span>
+                </div>
+                <div>${escapeHtml(r.body)}</div>
+              </div>
+            `
+            )
+            .join("");
+
+          return `
+            <article class="post" data-id="${escapeHtml(post.id)}">
+              <div class="post-header">
+                <div class="post-author-wrap">
+                  <span class="post-author">${escapeHtml(post.author || "Anonim")}</span>
+                  <span class="tag">${escapeHtml(post.category)}</span>
+                </div>
+                <span class="post-date">${formatDate(post.created_at)}</span>
+              </div>
+
+              <p class="post-body">${escapeHtml(post.body)}</p>
+
+              <div class="post-actions">
+                <button
+                  type="button"
+                  class="btn-secondary helpful-btn ${alreadyVoted ? "active" : ""}"
+                  data-action="helpful"
+                  data-id="${escapeHtml(post.id)}"
+                  aria-pressed="${alreadyVoted ? "true" : "false"}"
+                >
+                  ${alreadyVoted ? "Pomocne ✓" : "Pomocne"} (${post.helpful || 0})
+                </button>
+                <button type="button" class="btn-secondary reply-toggle-btn" data-action="toggle-reply" data-id="${escapeHtml(post.id)}">
+                  Odpowiedz (${replies.length})
+                </button>
+              </div>
+
+              <div class="replies" id="replies-${escapeHtml(post.id)}">
+                ${repliesHtml}
+                <form class="reply-form" data-action="add-reply" data-id="${escapeHtml(post.id)}">
+                  <input type="text" name="replyAuthor" placeholder="Pseudonim (opcjonalnie)" maxlength="40" style="max-width: 190px;" />
+                  <input type="text" name="replyBody" placeholder="Napisz anonimową odpowiedź..." required minlength="${MIN_REPLY_CHARS}" maxlength="${MAX_REPLY_CHARS}" />
+                  <button type="submit" class="btn-secondary">Wyślij</button>
+                </form>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hp = document.getElementById("hpWebsite");
+      if (hp && hp.value.trim() !== "") return;
+
+      const authorInput = document.getElementById("authorInput");
+      const categorySelect = document.getElementById("categorySelect");
+      const bodyInput = document.getElementById("bodyInput");
+      const submitBtn = document.getElementById("submitCommentBtn");
+
+      const body = bodyInput.value.trim();
+      const validationErr = isDuplicateOrSpamText(body, MIN_COMMENT_CHARS, MAX_COMMENT_CHARS);
+      if (validationErr) {
+        showToast(validationErr);
+        return;
+      }
+
+      if (!checkCooldown("nortea_last_comment_ts")) return;
+
+      submitBtn.disabled = true;
+      try {
+        await createComment(authorInput.value.trim(), categorySelect.value, body);
+        bodyInput.value = "";
+      } catch (err) {
+        console.error(err);
+        showToast("Błąd podczas dodawania komentarza");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("categoryFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-category]");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      document.querySelectorAll("#categoryFilters button").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    document.getElementById("postsContainer").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+
+      const postId = btn.dataset.id;
+      const post = state.posts.find((p) => String(p.id) === String(postId));
+      if (!post) return;
+
+      if (btn.dataset.action === "helpful") {
+        await incrementHelpfulOnce(post);
+      } else if (btn.dataset.action === "toggle-reply") {
+        const input = document.querySelector(`.reply-form[data-id="${postId}"] input[name="replyBody"]`);
+        if (input) input.focus();
+      }
+    });
+
+    document.getElementById("postsContainer").addEventListener("submit", async (e) => {
+      const form = e.target.closest('form[data-action="add-reply"]');
+      if (!form) return;
+      e.preventDefault();
+
+      const postId = form.dataset.id;
+      const authorField = form.querySelector('input[name="replyAuthor"]');
+      const bodyField = form.querySelector('input[name="replyBody"]');
+      const replyText = bodyField.value.trim();
+
+      const validationErr = isDuplicateOrSpamText(replyText, MIN_REPLY_CHARS, MAX_REPLY_CHARS);
+      if (validationErr) {
+        showToast(validationErr);
+        return;
+      }
+
+      if (!checkCooldown("nortea_last_reply_ts")) return;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      try {
+        await createReply(postId, authorField.value.trim(), replyText);
+        bodyField.value = "";
+      } catch (err) {
+        console.error(err);
+        showToast("Błąd podczas dodawania odpowiedzi");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    fetchAllPosts();
+  </script>
+</body>
+</html>
