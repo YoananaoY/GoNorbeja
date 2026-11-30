@@ -1,23 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nortea — Wątek opinii i dyskusja</title>
+  <title>Norbeja — Wątek opinii i dyskusja</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f6f3fb;
       --card: #ffffff;
-      --text: #1b2430;
-      --muted: #5c6b7c;
-      --border: #dde3ea;
-      --accent: #0f4c81;
-      --accent-hover: #0b3961;
-      --accent-soft: #eaf2f8;
-      --tag-bg: #eef2f6;
-      --success-bg: #e9f6ee;
-      --success-text: #1e6b3b;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --text: #221a33;
+      --muted: #665b7d;
+      --border: #e1d8f0;
+      --accent: #6d3cc8;
+      --accent-hover: #562ba8;
+      --accent-soft: #efe9fc;
+      --tag-bg: #f2ecfc;
+      --success-bg: #ece7fb;
+      --success-text: #4c239e;
+      --shadow: 0 2px 10px rgba(76, 35, 158, 0.06);
       --radius: 10px;
     }
 
@@ -154,7 +154,7 @@
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 5px;
-      color: #2c3a4b;
+      color: #352659;
     }
 
     input[type="text"],
@@ -175,7 +175,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+      box-shadow: 0 0 0 3px rgba(109, 60, 200, 0.15);
     }
 
     textarea {
@@ -225,13 +225,13 @@
     }
 
     .btn-secondary:hover {
-      background: #e2e8f0;
+      background: #e7def9;
     }
 
     .btn-secondary.active {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: #b7d2ea;
+      border-color: #cbb8f2;
     }
 
     .toolbar {
@@ -294,7 +294,7 @@
 
     .tag {
       background: var(--tag-bg);
-      color: #334155;
+      color: #432c7a;
       font-size: 12px;
       font-weight: 600;
       padding: 3px 9px;
@@ -329,8 +329,8 @@
     }
 
     .reply {
-      background: #f8fafc;
-      border: 1px solid #e6ecf2;
+      background: #faf7fe;
+      border: 1px solid #e6dcf8;
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 13.5px;
@@ -380,7 +380,7 @@
       right: 20px;
       background: var(--success-bg);
       color: var(--success-text);
-      border: 1px solid #b7e1c4;
+      border: 1px solid #cbb8f2;
       padding: 10px 14px;
       border-radius: 8px;
       font-size: 13px;
@@ -402,10 +402,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-badge">NORTEA</span>
+        <span class="brand-badge">NORBEJA</span>
         <div>
-          <h1 class="brand-title">Nortea — Wątek opinii</h1>
-          <p class="brand-sub">Anonimowe komentarze i dyskusja wyłącznie o pracodawcy Nortea</p>
+          <h1 class="brand-title">Norbeja — Wątek opinii</h1>
+          <p class="brand-sub">Anonimowe komentarze i dyskusja wyłącznie o pracodawcy Norbeja</p>
         </div>
       </div>
       <span class="stats-pill" id="modeBadge">Tryb: baza wspólna (Supabase)</span>
@@ -415,9 +415,9 @@
   <main class="container">
     <section class="company-banner">
       <div>
-        <h2>Opinie i komentarze: Nortea</h2>
+        <h2>Opinie i komentarze: Norbeja</h2>
         <p>
-          Miejsce do anonimowego dzielenia się doświadczeniami z pracy, rekrutacji oraz codziennych realiów w Nortea.
+          Miejsce do anonimowego dzielenia się doświadczeniami z pracy, rekrutacji oraz codziennych realiów w Norbeja.
           Wątki dotyczą wyłącznie tej firmy — bez rejestracji i zbędnych rozpraszaczy.
         </p>
       </div>
@@ -425,7 +425,7 @@
     </section>
 
     <section class="card">
-      <h3>Dodaj anonimowy komentarz o Nortea</h3>
+      <h3>Dodaj anonimowy komentarz o Norbeja</h3>
       <form id="commentForm">
         <!-- Honeypot dla botow (ukryte pole, ktore ludzie pomijaja) -->
         <input type="text" name="website" id="hpWebsite" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true" />
@@ -449,7 +449,7 @@
 
         <div>
           <label for="bodyInput">Treść komentarza (min. 10 znaków, maks. 2000)</label>
-          <textarea id="bodyInput" placeholder="Napisz swoją opinię lub komentarz dotyczący Nortea..." required minlength="10" maxlength="2000"></textarea>
+          <textarea id="bodyInput" placeholder="Napisz swoją opinię lub komentarz dotyczący Norbeja..." required minlength="10" maxlength="2000"></textarea>
         </div>
 
         <div class="form-footer">
@@ -482,22 +482,22 @@
     <section id="postsContainer"></section>
 
     <p class="notice" id="footerNotice">
-      Forum opinii o firmie Nortea na GitHub Pages.
+      Forum opinii o firmie Norbeja na GitHub Pages.
     </p>
   </main>
 
   <div class="toast" id="toast">Dodano komentarz</div>
 
   <script>
-    const SUPABASE_URL = "https://ierucmfqavizidfsdphl.supabase.co/rest/v1/";
+    const SUPABASE_URL = "https://ierucmfqavizidfsdphl.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_iPUdb5oYvmV58Z7VrsLPIA_qSQl4svb";
     const COOLDOWN_MS = 20000;
     const MIN_COMMENT_CHARS = 10;
     const MAX_COMMENT_CHARS = 2000;
     const MIN_REPLY_CHARS = 3;
     const MAX_REPLY_CHARS = 1000;
-    const LOCAL_STORAGE_KEY = "nortea_github_pages_v2";
-    const VOTED_HELPFUL_KEY = "nortea_voted_helpful_v1";
+    const LOCAL_STORAGE_KEY = "norbeja_github_pages_v2";
+    const VOTED_HELPFUL_KEY = "norbeja_voted_helpful_v1";
 
     const IS_CONFIGURED =
       SUPABASE_URL.startsWith("https://") &&
@@ -635,7 +635,7 @@
       }
 
       badge.textContent = "Tryb: wspólny dla wszystkich (GitHub Pages + Supabase)";
-      notice.textContent = "Anonimowe komentarze o firmie Nortea są zapisywane we wspólnej bazie danych.";
+      notice.textContent = "Anonimowe komentarze o firmie Norbeja są zapisywane we wspólnej bazie danych.";
 
       try {
         const [comments, replies] = await Promise.all([
@@ -813,7 +813,7 @@
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            Brak komentarzy do wyświetlenia. Dodaj pierwszy wpis o Nortea w formularzu powyżej.
+            Brak komentarzy do wyświetlenia. Dodaj pierwszy wpis o Norbeja w formularzu powyżej.
           </div>
         `;
         return;
@@ -895,7 +895,7 @@
         return;
       }
 
-      if (!checkCooldown("nortea_last_comment_ts")) return;
+      if (!checkCooldown("norbeja_last_comment_ts")) return;
 
       submitBtn.disabled = true;
       try {
@@ -961,7 +961,7 @@
         return;
       }
 
-      if (!checkCooldown("nortea_last_reply_ts")) return;
+      if (!checkCooldown("norbeja_last_reply_ts")) return;
 
       const submitBtn = form.querySelector('button[type="submit"]');
       submitBtn.disabled = true;
@@ -980,3 +980,4 @@
   </script>
 </body>
 </html>
+
